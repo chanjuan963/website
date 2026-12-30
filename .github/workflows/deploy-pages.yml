@@ -1,0 +1,57 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download site files
+        run: |
+          set -e
+          [ -s index.html ] || curl -fsSL -o index.html "https://aka.doubaocdn.com/s/18Bb8jVBEL"
+          [ -s "图片人物与歌曲的MV脚本创作.mp4" ] || curl -fsSL -o "图片人物与歌曲的MV脚本创作.mp4" "https://aka.doubaocdn.com/s/NqgScmhU8C"
+          [ -s "1793029253818.mp4" ] || curl -fsSL -o "1793029253818.mp4" "https://aka.doubaocdn.com/s/NVlDIVKhiD"
+          [ -s "10月28日.mp4" ] || curl -fsSL -o "10月28日.mp4" "https://aka.doubaocdn.com/s/zbhYgu14hf"
+          [ -s "成片.mp4" ] || curl -fsSL -o "成片.mp4" "https://aka.doubaocdn.com/s/653N9YcOOs"
+          [ -s "面霜.mp4" ] || curl -fsSL -o "面霜.mp4" "https://aka.doubaocdn.com/s/Oz4oLUuTZF"
+          ls -la
+
+      - name: Commit downloaded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add portfolio page and videos"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
