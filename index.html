@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何婵娟 · 作业作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Archivo:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg-2:#131315;
+    --line:#26262a;
+    --text:#f2f2f0;
+    --muted:#8b8b8f;
+    --red:#e63b2e;
+    --card:#1a1a1d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Archivo","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+  /* ===== 导航 ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,11,12,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+  .brand-mark{width:34px;height:34px;border-radius:50%;background:var(--text);color:#000;display:grid;place-items:center;font-weight:900;font-size:15px}
+  .nav-links{display:flex;gap:26px;font-size:14px}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-contact{display:flex;align-items:center;gap:14px}
+  .nav-contact .mail{font-size:13px;color:var(--muted);text-decoration:none}
+  .nav-contact .mail:hover{color:var(--text)}
+  .entry-btn{
+    border:1px solid var(--line);border-radius:999px;padding:8px 18px;
+    font-size:13px;color:var(--text);text-decoration:none;transition:border-color .2s,background .2s;
+  }
+  .entry-btn:hover{border-color:var(--red);background:rgba(230,59,46,.08)}
+
+  /* ===== Hero ===== */
+  .hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:24px}
+  .avatar{
+    width:96px;height:96px;border-radius:50%;border:1px solid var(--line);
+    background:linear-gradient(135deg,#2c2c31,#151517);display:grid;place-items:center;
+    font-size:34px;font-weight:900;color:var(--red);margin-bottom:28px;overflow:hidden;
+  }
+  h1{
+    font-size:clamp(40px,7vw,80px);
+    font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;
+  }
+  h1 span{color:var(--red)}
+  .hero-role{margin-top:18px;font-size:18px;color:var(--text);font-weight:500}
+  .hero-desc{margin-top:16px;max-width:460px;color:var(--muted);font-size:16px;line-height:1.8}
+  .hero-actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--red);color:#fff;text-decoration:none;border-radius:999px;
+    padding:13px 26px;font-size:14px;font-weight:500;transition:opacity .2s;
+  }
+  .btn-primary:hover{opacity:.88}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text);text-decoration:none;border-radius:999px;
+    padding:13px 26px;font-size:14px;transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--red)}
+  .hero-meta{margin-top:36px;display:flex;gap:40px;flex-wrap:wrap}
+  .meta-item .num{font-size:26px;font-weight:700}
+  .meta-item .label{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:4px}
+
+  /* 右侧主视觉 */
+  .hero-visual{display:flex;flex-direction:column;gap:20px}
+  .keyart{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    aspect-ratio:4/3;background:var(--card);
+  }
+  .tag{
+    position:absolute;top:16px;left:16px;z-index:3;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);
+    background:rgba(0,0,0,.4);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .placeholder{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-weight:900;font-size:64px;color:rgba(255,255,255,.14);letter-spacing:-.02em;
+  }
+  .pa-red{background:linear-gradient(135deg,#d63023 0%,#7a1610 55%,#1a0505 100%)}
+  .pa-dark{background:linear-gradient(135deg,#222226 0%,#0e0e10 100%)}
+  .pa-grad{background:linear-gradient(135deg,#2c2c31 0%,#151517 60%,#3a120e 100%)}
+  .keyart .placeholder{color:rgba(255,255,255,.22)}
+  .trailer{
+    position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/8;
+  }
+
+  /* ===== 通用区块 ===== */
+  .section{padding:64px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:36px;gap:20px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+  .section-head p{color:var(--muted);font-size:14px;max-width:320px;line-height:1.7}
+
+  /* ===== 作品 ===== */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+  .chip{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+    font-family:inherit;
+  }
+  .chip.active,.chip:hover{color:var(--text);border-color:var(--red);background:rgba(230,59,46,.08)}
+
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .work{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg-2);
+    transition:transform .25s,border-color .25s;cursor:pointer;display:flex;flex-direction:column;
+  }
+  .work:hover{transform:translateY(-6px);border-color:#3a3a40}
+  .work-cover{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .work-cover .placeholder{font-size:40px}
+  .work-body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .work-cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .work-title{font-size:18px;font-weight:700;margin-bottom:8px}
+  .work-desc{font-size:13px;color:var(--muted);line-height:1.7}
+  .work-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .work-tags span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .work-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+  .work-year{font-size:12px;color:var(--muted)}
+  .work-link{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-decoration:none}
+  .work-link:hover{color:var(--red)}
+  .round-btn{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--text);font-size:14px;transition:.2s;
+  }
+  .work:hover .round-btn{background:var(--red);border-color:var(--red)}
+
+  /* ===== 关于 ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .about h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase}
+  .about p{color:var(--muted);line-height:1.9;font-size:15px}
+  .about-block{margin-bottom:22px}
+  .about-block h3{font-size:15px;margin-bottom:8px}
+  .about-block p{font-size:14px}
+
+  /* ===== 技能与服务 ===== */
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .service-col{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg-2)}
+  .service-col h3{font-size:16px;margin-bottom:16px}
+  .service-col .sub{font-size:12px;color:var(--muted);margin-bottom:16px;letter-spacing:.1em;text-transform:uppercase}
+  .tag-list{display:flex;flex-wrap:wrap;gap:10px}
+  .tag-list span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--text)}
+  .service-item{padding:16px 0;border-top:1px solid var(--line)}
+  .service-item:first-of-type{border-top:none;padding-top:0}
+  .service-item h4{font-size:14px;margin-bottom:6px}
+  .service-item p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ===== 经历时间线 ===== */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:1px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:36px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-27px;top:6px;width:13px;height:13px;border-radius:50%;
+    background:var(--red);border:3px solid var(--bg);
+  }
+  .tl-time{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px}
+  .tl-title{font-size:17px;font-weight:700;margin-bottom:6px}
+  .tl-place{font-size:13px;color:var(--red);margin-bottom:8px}
+  .tl-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ===== 博客 ===== */
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .post{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg-2);transition:transform .25s,border-color .25s;text-decoration:none;color:inherit}
+  .post:hover{transform:translateY(-6px);border-color:#3a3a40}
+  .post-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px}
+  .post-meta .cat{color:var(--red)}
+  .post h3{font-size:17px;margin-bottom:10px;line-height:1.5}
+  .post p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ===== 联系 ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+  .contact-info h3{font-size:15px;margin-bottom:14px}
+  .contact-line{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:14px;text-decoration:none}
+  .contact-line:hover{color:var(--text)}
+  .contact-social{display:flex;gap:12px;margin-top:20px}
+  .social-icon{
+    width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;
+    color:var(--text);text-decoration:none;font-size:13px;transition:.2s;
+  }
+  .social-icon:hover{border-color:var(--red);background:rgba(230,59,46,.08)}
+  form{display:flex;flex-direction:column;gap:16px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  input,textarea{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+    padding:14px 16px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;
+  }
+  input:focus,textarea:focus{border-color:var(--red)}
+  textarea{resize:vertical;min-height:120px}
+  .form-submit{background:var(--red);color:#fff;border:none;border-radius:999px;padding:14px 28px;font-size:14px;font-weight:500;cursor:pointer;align-self:flex-start;font-family:inherit}
+  .form-submit:hover{opacity:.88}
+
+  /* ===== 页脚 ===== */
+  footer{border-top:1px solid var(--line);padding:32px 0}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px}
+  .foot-inner a{color:var(--muted);text-decoration:none}
+  .foot-inner a:hover{color:var(--text)}
+  .foot-social{display:flex;gap:10px}
+  .foot-social .social-icon{width:34px;height:34px;font-size:12px}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .works,.posts,.service-grid{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    .works,.posts,.service-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航栏：姓名/Logo、主导航、联系方式入口 ===== -->
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="brand-mark">何</span><span>何婵娟 · PORTFOLIO</span></div>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+      <a href="#skills">技能服务</a>
+      <a href="#experience">经历</a>
+      <a href="#blog">文章</a>
+      <a href="#contact">联系</a>
+    </div>
+    <div class="nav-contact">
+      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <a class="entry-btn" href="#contact">ENTRY ↗</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 首屏 Hero：头像、姓名定位、一句话介绍、主行动按钮 ===== -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">数字媒体艺术 · 课程作业集</div>
+      <div class="avatar">何</div>
+      <h1>Hi, I'm <span>何婵娟</span></h1>
+      <div class="hero-role">数字媒体 / 视觉设计方向学生</div>
+      <p class="hero-desc">
+        专注平面视觉、三维、动态设计与 AIGC 数字资源开发，把课程命题逐帧完成，用作品记录每一次尝试与成长。
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#works">查看作品</a>
+        <a class="btn-ghost" href="#contact">联系我</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><div class="num">07</div><div class="label">精选作品</div></div>
+        <div class="meta-item"><div class="num">05</div><div class="label">设计方向</div></div>
+        <div class="meta-item"><div class="num">2026</div><div class="label">学年</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="keyart">
+        <span class="tag">Key Art</span>
+        <div class="placeholder pa-red">RÉUNION</div>
+      </div>
+      <div class="trailer">
+        <span class="tag">Trailer</span>
+        <div class="placeholder pa-dark">▶</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 作品案例：卡片、截图、描述、技能标签、外链 ===== -->
+<section class="section" id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected Works</h2>
+      <p>点击作品卡片查看详情，封面与文案均可替换为你的实际作业内容。</p>
+    </div>
+
+    <div class="filters">
+      <button class="chip active">全部</button>
+      <button class="chip">平面海报</button>
+      <button class="chip">三维建模</button>
+      <button class="chip">MG 动画</button>
+      <button class="chip">品牌视觉</button>
+      <button class="chip">影视剪辑</button>
+      <button class="chip">UI 设计</button>
+      <button class="chip">AIGC 开发</button>
+    </div>
+
+    <div class="works">
+      <article class="work">
+        <div class="work-cover"><video src="图片人物与歌曲的MV脚本创作.mp4" alt="图片人物与歌曲的MV脚本创作.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">平面海报</div>
+          <div class="work-title">主题宣传海报</div>
+          <p class="work-desc">围绕课程命题完成的视觉海报练习，含排版、配色与主视觉图形设计。</p>
+          <div class="work-tags"><span>PS</span><span>AI</span><span>排版</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 海报课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="1793029253818.mp4" alt="1793029253818.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">三维建模</div>
+          <div class="work-title">角色 / 道具建模</div>
+          <p class="work-desc">从布线、倒角到材质贴图的完整三维流程练习，含模型与渲染效果图。</p>
+          <div class="work-tags"><span>Blender</span><span>SP</span><span>渲染</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 三维课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="10月28日.mp4" alt="10月28日.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">MG 动画</div>
+          <div class="work-title">图形动态短片</div>
+          <p class="work-desc">扁平风格的 MG 动画分镜与动效合成，含节奏把控与粒子特效练习。</p>
+          <div class="work-tags"><span>AE</span><span>分镜</span><span>动效</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 动画课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="图片人物与歌曲的MV脚本创作.mp4" alt="图片人物与歌曲的MV脚本创作.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">品牌视觉</div>
+          <div class="work-title">VI 标识与延展</div>
+          <p class="work-desc">为虚拟品牌设计 Logo、标准字与基础应用延展，整理完整视觉规范。</p>
+          <div class="work-tags"><span>Logo</span><span>VI</span><span>规范</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 品牌课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="图片人物与歌曲的MV脚本创作.mp4" alt="图片人物与歌曲的MV脚本创作.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">影视剪辑</div>
+          <div class="work-title">混剪 / 短片片段</div>
+          <p class="work-desc">镜头语言、节奏与调色练习，完成一段完整叙事的短片剪辑作品。</p>
+          <div class="work-tags"><span>Pr</span><span>调色</span><span>节奏</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 剪辑课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="成片.mp4" alt="成片.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">UI 设计</div>
+          <div class="work-title">应用界面原型</div>
+          <p class="work-desc">信息架构与界面排版练习，输出移动端页面原型与视觉方案。</p>
+          <div class="work-tags"><span>原型</span><span>排版</span><span>交互</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · 交互课</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work-cover"><video src="面霜.mp4" alt="面霜.mp4" controls></video></div>
+        <div class="work-body">
+          <div class="work-cat">AIGC 开发</div>
+          <div class="work-title">AIGC 数字资源开发</div>
+          <p class="work-desc">运用 AIGC 工具进行数字素材与内容资源的开发，含提示词设计、素材生成与整理应用。</p>
+          <div class="work-tags"><span>AIGC</span><span>提示词</span><span>数字资源</span></div>
+          <div class="work-foot">
+            <span class="work-year">2026 · AIGC 课程</span>
+            <a class="work-link" href="#">查看外链 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于我：简介、教育与项目背景、自我定位 ===== -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <h2>About</h2>
+    <div>
+      <div class="about-block">
+        <h3>个人简介</h3>
+        <p>我是一名数字媒体艺术方向的学生，专注于平面视觉、三维与动态设计，喜欢把抽象概念转化为可落地的画面与动效。</p>
+      </div>
+      <div class="about-block">
+        <h3>教育与项目背景</h3>
+        <p>就读于数字媒体 / 视觉设计相关专业，参与过多门课程设计、海报与短片项目，积累了从调研、草图到成片的完整流程经验。</p>
+      </div>
+      <div class="about-block">
+        <h3>自我定位</h3>
+        <p>偏视觉与动态方向的设计者，注重排版、节奏与画面统一性，乐于尝试新风格与实验性表达。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技能与服务：技术栈、设计能力、可承接类型 ===== -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills & Services</h2>
+      <p>工具链、设计能力与可承接的作品类型。</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-col">
+        <h3>技术栈</h3>
+        <div class="sub">Tools</div>
+        <div class="tag-list">
+          <span>Photoshop</span><span>Illustrator</span><span>After Effects</span>
+          <span>Premiere Pro</span><span>Blender</span><span>Substance Painter</span>
+        </div>
+      </div>
+      <div class="service-col">
+        <h3>设计能力</h3>
+        <div class="sub">Capabilities</div>
+        <div class="tag-list">
+          <span>平面排版</span><span>色彩搭配</span><span>主视觉设计</span>
+          <span>分镜脚本</span><span>动效合成</span><span>界面原型</span><span>AIGC 数字资源开发</span>
+        </div>
+      </div>
+      <div class="service-col">
+        <h3>可承接服务</h3>
+        <div class="sub">Services</div>
+        <div class="service-item"><h4>海报 / 主视觉</h4><p>活动海报、宣传物料与主视觉图形设计。</p></div>
+        <div class="service-item"><h4>短片 / 动态</h4><p>MG 动画、混剪短片与字幕包装制作。</p></div>
+        <div class="service-item"><h4>品牌 / 界面</h4><p>标识延展、VI 基础与应用界面原型设计。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 经历履历：教育 / 工作 / 项目时间线 ===== -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <p>教育背景、项目与实践经历按时间线呈现。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">2024 — 至今</div>
+        <div class="tl-title">数字媒体艺术 · 专科在读</div>
+        <div class="tl-place">院校名称（待补充）</div>
+        <p class="tl-desc">系统学习平面设计、三维建模、动态图形与影视剪辑等课程，完成多项课程作业。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">2026 · 课程项目</div>
+        <div class="tl-title">课程设计与短片项目</div>
+        <div class="tl-place">校内 / 小组协作</div>
+        <p class="tl-desc">参与海报、品牌视觉与 MG 短片等命题项目，承担视觉设计与动效合成环节。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">2026 · 实践</div>
+        <div class="tl-title">设计实践 / 实习（待补充）</div>
+        <div class="tl-place">单位名称（待补充）</div>
+        <p class="tl-desc">可填写参与的校内外实践、竞赛或实习经历及承担的职责。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 博客 / 文章（可选）：列表 ===== -->
+<section class="section" id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Notes & Articles</h2>
+      <p>作品复盘、学习笔记与设计思考（可选板块）。</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="#">
+        <div class="post-meta"><span class="cat">设计复盘</span><span>2026-06</span></div>
+        <h3>一张主题海报的排版与配色思路</h3>
+        <p>记录从命题拆解、草图到定稿的过程，总结海报排版中留白与层级的处理。</p>
+      </a>
+      <a class="post" href="#">
+        <div class="post-meta"><span class="cat">学习笔记</span><span>2026-05</span></div>
+        <h3>AE 动效入门：节奏与关键帧练习</h3>
+        <p>梳理图形动态短片的制作流程，分享关键帧、缓动与粒子特效的使用心得。</p>
+      </a>
+      <a class="post" href="#">
+        <div class="post-meta"><span class="cat">三维记录</span><span>2026-04</span></div>
+        <h3>小白的第一次三维建模与贴图流程</h3>
+        <p>从布线、倒角到材质贴图，记录一个道具模型从零到渲染完成的完整步骤。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系方式：邮箱、社交链接、在线表单 ===== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <p>欢迎交流合作或课程作品反馈。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>联系方式</h3>
+        <a class="contact-line" href="mailto:hello@example.com">✉ hello@example.com</a>
+        <a class="contact-line" href="#">◎ 社交平台账号（待补充）</a>
+        <a class="contact-line" href="#">◎ 作品集 / 云盘链接（待补充）</a>
+        <div class="contact-social">
+          <a class="social-icon" href="#">微</a>
+          <a class="social-icon" href="#">博</a>
+          <a class="social-icon" href="#">站</a>
+          <a class="social-icon" href="#">B</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault();alert('表单为静态演示，实际提交可接入邮箱或表单服务。');">
+        <div class="form-row">
+          <input type="text" placeholder="你的姓名" required>
+          <input type="email" placeholder="你的邮箱" required>
+        </div>
+        <input type="text" placeholder="主题">
+        <textarea placeholder="留言内容…" required></textarea>
+        <button class="form-submit" type="submit">发送消息</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚：版权、社交图标、回到顶部 ===== -->
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 何婵娟 · 作业作品集</span>
+    <div class="foot-social">
+      <a class="social-icon" href="#">微</a>
+      <a class="social-icon" href="#">博</a>
+      <a class="social-icon" href="#">站</a>
+      <a class="social-icon" href="#">B</a>
+    </div>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+  // 分类筛选（演示交互，点击高亮）
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+  }));
+</script>
+</body>
+</html>
